@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 - 나만의 프로필 만들기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card-wrapper">
+
+        <header class="hero-header compact-header">
+            <span class="sub-badge">2026 WEB PROGRAMMING</span>
+            <h1>회원가입 양식</h1>
+            <p class="slogan">“나만의 프로필 페이지 생성을 위한 정보 입력”</p>
+        </header>
+
+        <div class="content-body compact-body">
+            <div class="top-nav nav-between">
+                <a href="index.html" class="back-btn">← 메인 화면으로</a>
+                <a href="login.html" class="back-btn">로그인 페이지로 이동 →</a>
+            </div>
+
+            <form id="signupForm">
+
+                <!-- 1. 계정 정보 -->
+                <h2 class="section-title">🔐 1. 계정 기본 정보</h2>
+                <table class="modern-table form-table compact-table">
+                    <tr>
+                        <th>아이디 <span class="req">*</span></th>
+                        <td><input type="text" id="userid" name="userid" placeholder="영문/숫자 4~12자" required></td>
+                        <th>이메일 <span class="req">*</span></th>
+                        <td><input type="email" id="useremail" name="useremail" placeholder="example@hansung.ac.kr" required></td>
+                    </tr>
+                    <tr>
+                        <th>비밀번호 <span class="req">*</span></th>
+                        <td><input type="password" id="userpw" name="userpw" placeholder="비밀번호 입력" required></td>
+                        <th>비밀번호 확인 <span class="req">*</span></th>
+                        <td>
+                            <input type="password" id="userpw_chk" name="userpw_chk" placeholder="비밀번호 재입력" required>
+                            <small id="pwCheckMsg" class="inline-hint"></small>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- 2. 프로필 기본 정보, 사진, 학과, 직무 -->
+                <h2 class="section-title">📋 2. 개인정보 · 사진 · 학과 · 경력</h2>
+                <table class="modern-table form-table compact-table">
+                    <tr>
+                        <th>이름 <span class="req">*</span></th>
+                        <td><input type="text" id="username" name="username" placeholder="실명 입력" required></td>
+                        <th>전화번호 <span class="req">*</span></th>
+                        <td><input type="tel" id="usertel" name="usertel" placeholder="010-0000-0000" required></td>
+                    </tr>
+                    <tr>
+                        <th>생년월일</th>
+                        <td><input type="date" id="birth" name="birth" value="2000-01-01"></td>
+                        <th>성별</th>
+                        <td>
+                            <label class="choice-item"><input type="radio" name="gender" value="남성" checked> 남성</label>
+                            <label class="choice-item"><input type="radio" name="gender" value="여성"> 여성</label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>프로필 사진</th>
+                        <td colspan="3">
+                            <div class="photo-upload-row">
+                                <input type="file" id="profilePhotoInput" accept="image/*">
+                                <div class="preview-box" id="photoPreviewBox">
+                                    <img id="photoPreviewImg" src="profile.jpg" alt="미리보기">
+                                    <span>미리보기</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>소속 학과 <span class="req">*</span></th>
+                        <td><input type="text" id="major" name="major" placeholder="학과명" required></td>
+                        <th>학년</th>
+                        <td>
+                            <label class="choice-item"><input type="radio" name="grade" value="1학년"> 1</label>
+                            <label class="choice-item"><input type="radio" name="grade" value="2학년"> 2</label>
+                            <label class="choice-item"><input type="radio" name="grade" value="3학년"> 3</label>
+                            <label class="choice-item"><input type="radio" name="grade" value="4학년" checked> 4학년</label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>하는 일 / 경력</th>
+                        <td><input type="text" id="job" name="job" placeholder="회사명과 직무"></td>
+                        <th>좌우명</th>
+                        <td><input type="text" id="motto" name="motto" placeholder="내가 지금 생각하는 나의 좌우명"></td>
+                    </tr>
+                    <tr>
+                        <th>학교/개인 링크</th>
+                        <td colspan="3">
+                            <input type="url" id="homepageUrl" name="homepageUrl" placeholder="https://www.hansung.ac.kr (학교 또는 개인 홈페이지 URL)">
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- 3. 관심사 (큰 카테고리 선택 + 동적 입력) & 취미 (+ / - 동적 추가·삭제) -->
+                <h2 class="section-title">✨ 3. 관심사 선택 &amp; 취미 직접 작성</h2>
+                <table class="modern-table form-table compact-table">
+                    <tr>
+                        <th>관심사<br><span class="sub-guide">(타이틀 선택 후<br>+ 추가 / - 삭제)</span></th>
+                        <td colspan="3">
+                            <div class="interest-category-bar">
+                                <label class="choice-item"><input type="checkbox" name="interest_cat" value="음식"> 🍽️ 음식</label>
+                                <label class="choice-item"><input type="checkbox" name="interest_cat" value="액티비티"> ⚡ 액티비티</label>
+                                <label class="choice-item"><input type="checkbox" name="interest_cat" value="일상·힐링"> 🐾 일상·힐링</label>
+                                <label class="choice-item"><input type="checkbox" name="interest_cat" value="IT·테크"> 💻 IT·테크</label>
+                                <label class="choice-item"><input type="checkbox" name="interest_cat" value="문화·예술"> 🎬 문화·예술</label>
+                            </div>
+                            <div id="interestContainer" class="dynamic-list-box">
+                                <div class="dynamic-row">
+                                    <input type="text" name="custom_interest[]" class="interest-input" placeholder="선택한 관심사의 세부 내용을 작성하세요 (예: 맛난 음식 탐방)">
+                                    <button type="button" class="btn-icon-plus" id="addInterestBtn" title="관심사 칸 추가">+</button>
+                                    <button type="button" class="btn-icon-minus remove-interest-btn" title="관심사 칸 삭제">-</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>취미 직접 작성<br><span class="sub-guide">(+ 추가 / - 삭제)</span></th>
+                        <td colspan="3">
+                            <div id="hobbyContainer" class="dynamic-list-box">
+                                <div class="dynamic-row">
+                                    <input type="text" name="custom_hobby[]" class="hobby-input" placeholder="취미를 입력하세요 (예: 헬스 및 체력 관리)">
+                                    <button type="button" class="btn-icon-plus" id="addHobbyBtn" title="취미 칸 추가">+</button>
+                                    <button type="button" class="btn-icon-minus remove-hobby-btn" title="취미 칸 삭제">-</button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- 4. 시간표 작성 (월~토 및 온라인 수업 통합 선택 후 추가) -->
+                <h2 class="section-title">🗓️ 4. 대학 시간표 작성 (월~토 &amp; 온라인 통합)</h2>
+                <table class="modern-table form-table compact-table">
+                    <tr>
+                        <th>요일/구분 및<br>수업명 추가</th>
+                        <td colspan="3">
+                            <div class="timetable-builder-row">
+                                <select id="ttDay">
+                                    <option value="월">월요일</option>
+                                    <option value="화">화요일</option>
+                                    <option value="수">수요일</option>
+                                    <option value="목">목요일</option>
+                                    <option value="금">금요일</option>
+                                    <option value="토">토요일</option>
+                                    <option value="온라인">온라인(비대면)</option>
+                                </select>
+                                <select id="ttPeriod">
+                                    <option value="온라인 강의">온라인 강의 (비대면)</option>
+                                    <option value="1교시 (09:00~10:15)">1교시 (09:00~10:15)</option>
+                                    <option value="2교시 (10:30~11:45)">2교시 (10:30~11:45)</option>
+                                    <option value="3교시 (12:00~13:15)">3교시 (12:00~13:15)</option>
+                                    <option value="4교시 (13:30~14:45)">4교시 (13:30~14:45)</option>
+                                    <option value="5교시 (15:00~16:15)">5교시 (15:00~16:15)</option>
+                                    <option value="야간 1교시 (18:30~20:00)">야간 1교시 (18:30~20:00)</option>
+                                    <option value="야간 2교시 (20:10~21:40)">야간 2교시 (20:10~21:40)</option>
+                                    <option value="주말 전일 (09:00~17:00)">주말 전일 (09:00~17:00)</option>
+                                </select>
+                                <input type="text" id="ttSubject" placeholder="수업명 입력 (예: 웹 프로그래밍)">
+                                <button type="button" class="btn-add-schedule" id="addScheduleBtn">+ 시간표 추가</button>
+                            </div>
+                            <ul id="addedScheduleList" class="schedule-tag-list"></ul>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- 하단 약관 동의 + 제출 버튼 -->
+                <div class="bottom-submit-bar">
+                    <label class="choice-item">
+                        <input type="checkbox" id="agreeCheck" name="agree" required>
+                        <strong>[필수]</strong> 개인정보 수집 및 프로필 페이지 생성 동의
+                    </label>
+                    <div class="btn-group-inline">
+                        <button type="submit" class="btn-submit">회원가입 및 프로필 생성</button>
+                        <button type="reset" class="btn-reset" id="resetSignupBtn">초기화</button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <footer class="footer">
+            <p>2026학년도 2학기 웹프로그래밍 기말과제 | 한성대학교</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
